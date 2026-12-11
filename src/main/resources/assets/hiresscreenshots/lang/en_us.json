@@ -1,0 +1,11 @@
+{
+	"key.category.hiresscreenshots.main": "Hi-Res Screenshots",
+	"key.hiresscreenshots.capture": "Take hi-res screenshot",
+	"hiresscreenshots.taking": "Taking %sx%s screenshot (supersampling x%s)...",
+	"hiresscreenshots.default": "Key binding size: %sx%s, supersampling x%s",
+	"hiresscreenshots.max": "Your GPU can render up to %1$sx%1$s (divide by the supersampling factor)",
+	"hiresscreenshots.error.size": "Width and height must be at least 1",
+	"hiresscreenshots.error.samples": "Supersampling must be between 1 and %s",
+	"hiresscreenshots.error.too_big": "%sx%s is bigger than your GPU allows (max %s per side, including supersampling)",
+	"hiresscreenshots.error.no_world": "Join a world first"
+}

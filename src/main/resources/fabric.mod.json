@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "hiresscreenshots",
+	"version": "${version}",
+	"name": "Hi-Res Screenshots",
+	"description": "Take screenshots at any resolution, independent of your window size.",
+	"authors": ["Kinggregv2"],
+	"contact": {
+		"sources": "https://github.com/Kinggregv2/Screenshot-size"
+	},
+	"license": "GPL-3.0-or-later",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["net.kinggregv.hiresscreenshots.HiResScreenshotsClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
