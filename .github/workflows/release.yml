@@ -1,0 +1,49 @@
+# Publishes a GitHub release with the mod jar for the version in gradle.properties,
+# if that version has no release yet. Release notes come from .github/release/notes.md.
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: read version
+        id: v
+        run: |
+          echo "version=$(grep '^version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          echo "mc=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - name: check for existing release
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" > /dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@v5
+        if: steps.exists.outputs.found == 'false'
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: build
+        if: steps.exists.outputs.found == 'false'
+        run: chmod +x ./gradlew && ./gradlew build
+      - name: create release
+        if: steps.exists.outputs.found == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" \
+            "build/libs/hires-screenshots-${{ steps.v.outputs.version }}.jar" \
+            --target "$GITHUB_SHA" \
+            --title "Hi-Res Screenshots ${{ steps.v.outputs.version }} (MC ${{ steps.v.outputs.mc }})" \
+            --notes-file .github/release/notes.md
