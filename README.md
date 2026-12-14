@@ -1,6 +1,6 @@
 # Hi-Res Screenshots
 
-A client-side Fabric mod for Minecraft 26.3 that takes screenshots at any resolution, independent of your window size.
+A client-side Fabric mod for Minecraft 1.21.11 through 26.4 that takes screenshots at any resolution, independent of your window size.
 
 The world is rendered off-screen at the size you ask for, so the HUD, hotbar and chat are never in the picture.
 
@@ -22,18 +22,20 @@ Screenshots are saved to the normal `screenshots` folder. The default size is st
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4 (one jar each)
 - Fabric Loader 0.20.1+
 - Fabric API
-- Java 25
+- Java 21 (1.21.11) or 25 (26.x)
 
 ## Building
+
+Needs Java 25 to run Gradle. [Stonecutter](https://stonecutter.kikugie.dev/) builds one jar per Minecraft version:
 
 ```bash
 ./gradlew build
 ```
 
-The jar is written to `build/libs/`.
+The jars are written to `versions/<minecraft>/build/libs/`. Version-specific code is marked with `//? if >=26.2 {` comments; the Fabric API version for each Minecraft version is in `stonecutter.properties.toml`. Every merge to `main` publishes a release with all jars and `builds.json`.
 
 ## Licence
 
