@@ -17,8 +17,13 @@
  */
 package net.kinggregv.hiresscreenshots;
 
+//? if >=26.1 {
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
+//?} else {
+/*import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
+*///?}
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -28,7 +33,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+//? if >=26.1 {
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//?} else {
+/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+*///?}
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -44,8 +53,12 @@ public final class HiResScreenshotsClient implements ClientModInitializer {
 		Config.load();
 
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("hiresscreenshots", "main"));
-		KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.hiresscreenshots.capture", InputConstants.KEY_F9, category));
+		KeyMapping mapping = new KeyMapping("key.hiresscreenshots.capture", InputConstants.KEY_F9, category);
+		//? if >=26.1 {
+		KeyMapping key = KeyMappingHelper.registerKeyMapping(mapping);
+		//?} else {
+		/*KeyMapping key = KeyBindingHelper.registerKeyBinding(mapping);
+		*///?}
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (key.consumeClick()) {

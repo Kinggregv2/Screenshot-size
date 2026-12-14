@@ -34,7 +34,11 @@ public final class HiResCapture {
 	private HiResCapture() {}
 
 	public static int maxTextureSize() {
+		//? if >=26.2 {
 		return RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize();
+		//?} else {
+		/*return RenderSystem.getDevice().getMaxTextureSize();
+		*///?}
 	}
 
 	/** Returns an error message, or null if the request can be rendered. */
@@ -52,10 +56,20 @@ public final class HiResCapture {
 		return null;
 	}
 
+	private static void chat(Minecraft mc, Component message) {
+		//? if >=26.2 {
+		mc.showDebugChat(message);
+		//?} else if >=26.1 {
+		/*mc.gui.getChat().addClientSystemMessage(message);
+		*///?} else {
+		/*mc.gui.getChat().addMessage(message);
+		*///?}
+	}
+
 	public static void capture(Minecraft mc, int width, int height, int samples) {
 		Component error = mc.level == null ? Component.translatable("hiresscreenshots.error.no_world") : validate(width, height, samples);
 		if (error != null) {
-			mc.showDebugChat(error);
+			chat(mc, error);
 			return;
 		}
 
@@ -72,15 +86,33 @@ public final class HiResCapture {
 			renderer.resize(renderWidth, renderHeight);
 			renderer.setRenderBlockOutline(false);
 
+			//? if >=26.3 {
 			renderer.update(mc.getDeltaTracker());
 			renderer.extract(mc.getDeltaTracker(), true);
 			renderer.renderLevel();
+			//?} else if >=26.2 {
+			/*renderer.update(mc.getDeltaTracker());
+			renderer.extract(mc.getDeltaTracker(), true);
+			renderer.renderLevel(mc.getDeltaTracker());
+			*///?} else if >=26.1 {
+			/*renderer.update(mc.getDeltaTracker(), true);
+			renderer.extract(mc.getDeltaTracker(), true);
+			renderer.renderLevel(mc.getDeltaTracker());
+			*///?} else {
+			/*renderer.updateCamera(mc.getDeltaTracker());
+			renderer.renderLevel(mc.getDeltaTracker());
+			*///?}
 
-			Screenshot.grab(mc.gameDirectory, null, renderer.mainRenderTarget(), samples,
-				message -> mc.execute(() -> mc.showDebugChat(message)));
+			//? if >=26.2 {
+			var target = renderer.mainRenderTarget();
+			//?} else {
+			/*var target = mc.getMainRenderTarget();
+			*///?}
+			Screenshot.grab(mc.gameDirectory, null, target, samples,
+				message -> mc.execute(() -> chat(mc, message)));
 		} catch (Exception e) {
 			LOGGER.error("Hi-res screenshot failed", e);
-			mc.showDebugChat(Component.translatable("screenshot.failure", e.getMessage()));
+			chat(mc, Component.translatable("screenshot.failure", e.getMessage()));
 		} finally {
 			renderer.setRenderBlockOutline(true);
 			window.setWidth(oldWidth);
